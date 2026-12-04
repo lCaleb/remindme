@@ -1,0 +1,57 @@
+Finanzas personales · Contexto para continuar
+Estado y ubicación
+El proyecto está en diseño. El stack y el alcance funcional del MVP están acordados. Falta cerrar el modelo de datos, conciliar la carga inicial y autorizar la programación. Todavía no se escribió código de la app, se configuró infraestructura ni se desplegó.
+
+Destino solicitado en Windows: D:\caleb\Repos\finanzas-personales. La carpeta padre existe. La sesión anterior tenía acceso sin escritura al destino y falló la creación. En una sesión con acceso de escritura, guardar este documento y el roadmap en la raíz del proyecto.
+- ROADMAP.md. Roadmap de funcionalidades con casillas, criterios de verificación y registro de avances y fallos.
+- Control-financiero-y-cadenas.xlsx. Copia exportada y verificada de las siete pestañas.
+- Google Sheets original. Mantenerlo intacto salvo autorización explícita.
+Objetivo y stack acordado
+PWA de finanzas personales para iPhone, usable también desde el navegador en Android. Uso inicial de una sola persona, con opción de admitir más usuarios posteriormente. Prioridades: costo bajo, despliegue sencillo, privacidad y poder retomar el uso tras dejar de registrar datos.
+Parte	Elección
+PWA y backend	Next.js + TypeScript en el mismo proyecto. Next atiende HTTPS, verifica la sesión y aplica las reglas de negocio en el servidor.
+Hosting	Vercel.
+Datos	PostgreSQL en Neon. La conexión se mantiene en el servidor.
+Inicio de sesión	Google con Neon Auth, limitando el acceso inicial a la cuenta autorizada.
+Avisos	Web Push para la PWA. Falta definir el mecanismo de ejecución programada y verificarlo en iPhone.
+
+
+Se evaluaron React Native y Expo para una app nativa, Vite para frontend estático, Cloudflare para hosting, Supabase para datos y autenticación, y Go con Railway para una API separada. La elección final aprovechó la experiencia del usuario con Next y el despertar automático del cómputo de Neon. Go y un servicio separado quedan como opciones posteriores. Confirmar cuotas de planes gratuitos antes del despliegue. El objetivo es usar la web instalada sin depender de una membresía de desarrollador de Apple.
+MVP funcional
+1. Compromisos y abonos
+- Módulo general Compromisos. Una cadena de ahorro es un tipo personalizable, igual que un préstamo familiar o un acuerdo verbal. Ofrecer tipos comunes de fábrica y permitir crear nuevos con un nombre.
+- Cada compromiso guarda nombre, tipo, contraparte, monto y vencimientos, con notas, intereses y condiciones opcionales. Puede tener un pago único, cuotas con fechas específicas o recurrencia mensual. Admitir uno o varios días al mes y un fin o número de cuotas cuando corresponda. Para días que no existan en el mes, se propuso usar el último día.
+- Guardar titular, banco o billetera, número de cuenta o llave y referencia de pago. Permitir copiar los datos desde el compromiso o próximos pagos y reutilizarlos para la misma contraparte. Copiar y confirmar un pago son dos acciones distintas.
+- Permitir llevar compromisos y registrar abonos sin configurar cuentas ni registrar ingresos o gastos diarios. Si el usuario indica una cuenta de origen, vincular el pago al movimiento de caja.
+- Mostrar saldo anterior, reducción de deuda, saldo restante, aportes acumulados, cuotas cubiertas e importe pendiente del próximo vencimiento. Distinguir capital, intereses y cargos en deudas bancarias. Si falta el desglose, conservar el pago y dejar pendiente la conciliación.
+- Aplicar los abonos a cuotas pendientes por fecha, de la más antigua a las futuras. Un anticipo parcial reduce lo pendiente de la próxima cuota. Una cuota adelantada completa queda en $0 por pagar en ese período. Si el importe supera toda la deuda, pedir que se reduzca o se reasigne antes de guardar.
+- Un pago puede repartirse entre varias deudas. Registrar una sola salida de caja y guardar todas las aplicaciones en una transacción. Un reintento debe conservar un único registro.
+Ejemplo de prueba, con ambas cuotas del mes pendientes. Un pago de $1.500.000 repartido en $750.000 a cada cadena baja cada deuda en $750.000. En la de $500.000 mensuales cubre una cuota y anticipa $250.000 de la siguiente. En la de $200.000 mensuales cubre tres cuotas y adelanta $150.000 de la cuarta, si hay suficientes cuotas pendientes. Repartir ese mismo pago como $1.000.000 y $500.000 puede dejar el siguiente mes en $0 para ambas, si cada una tenía dos cuotas consecutivas pendientes.
+
+Descuento cruzado. Si se confirma un desembolso bruto de $2.000.000 de una cadena con descuento de $500.000 para cubrir otra, entran $1.500.000 a la cuenta y se registra el aporte aplicado de $500.000 en la otra cadena, vinculados a una sola operación. Mientras no se confirme, sigue como proyección.
+2. Inicio, cuentas y conciliación
+- Dashboard rápido sin gráficas, con Compromisos fijados, Próximos pagos y Cuentas. Cada persona elige qué compromisos fijar. Mostrar saldos y cuotas pendientes, fecha de confirmación y acceso a registrar abonos o copiar datos de pago.
+- Cuentas como Bancolombia, Nequi, efectivo y otras creadas por el usuario. Registrar y corregir ingresos, gastos y transferencias manuales, con categoría y nota. Las transferencias propias cambian ambos saldos y quedan fuera de los totales de ingresos y gastos.
+- Permitir Actualizar saldos en cualquier momento, de a uno o varios. Si la app muestra $800.000 y el banco confirma $620.000, guardar un ajuste fechado de −$180.000. Conservar el historial y excluir el ajuste del total de gastos. Si se añade más tarde un movimiento ya contenido en el ajuste, debe poder conciliarse sin descontarlo dos veces.
+- En deudas y cadenas permitir actualizar el saldo y confirmar qué cuota está cubierta o cuánto falta de la próxima. Mantener separados los saldos confirmados, estimaciones, proyecciones y movimientos históricos.
+- Importación inicial con corte fechado y exportación de registros. Guardar importes con precisión decimal y conservar un historial auditable.
+3. Avisos push
+- Pedir permiso de notificaciones desde la PWA instalada en el iPhone. Los avisos de vencimiento y los de inactividad tienen ajustes independientes.
+- Cuando se configura el vencimiento, el compromiso hereda la configuración de avisos. Permitir cambios por compromiso: días concretos, mismo día o días de anticipación. Una regla recurrente se aplica en cada ciclo mientras esté activa.
+- Aviso para retomar activo por defecto. El primer aviso llega tras 46 días de inactividad, con plazo y frecuencia de repetición editables y opción de apagarlo. Volver a usar la app reinicia el contador. Los textos pueden ser de seguimiento o motivación, con un tono no intrusivo.
+- Preferir una tarea programada que encuentre avisos pendientes y evite duplicados. Verificar recepción con la app cerrada antes de dar por completado el bloque.
+Datos de partida y carga inicial
+Se revisaron las siete pestañas: Resumen, Deudas, Movimientos, Cadena 5,5M, Cadena 2,2M, Presupuesto e Instrucciones. El resumen tenía referencia al 30/11/2026. Los saldos individuales pueden corresponder a otras fechas, como Amex al 06/11 e ICETEX al 17/10. Universidad figuraba como estimación. Usar la fuente vigente para confirmar cualquier importe.
+- Las filas de caja declarada sirven como puntos de conciliación. Si un pago ya está reflejado en el saldo inicial, conservarlo como historial sin volver a descontarlo.
+- El XLSX conserva la fuente. El JSON o CSV normalizado se aplazó hasta que el modelo defina cómo importar cada tipo de dato sin duplicados.
+- El intento inicial de descargar el XLSX falló por una restricción de red. La copia se recuperó por otra vía y se verificó que contenga las siete pestañas.
+Después del MVP
+Presupuesto por quincenas y fechas reales de cobro, dinero comprometido y disponible para gastar, proyecciones de flujo, simulaciones de abonos y amortización, evolución del patrimonio y reducción de deuda. Considerar uso con conectividad limitada si resulta sencillo.
+
+Explorar importación de extractos, textos o comprobantes compartidos, Atajos de iOS y captura autorizada en Android. Las detecciones pasarán por revisión y control de duplicados. El registro manual seguirá disponible. Evitar almacenar credenciales bancarias o códigos de autenticación.
+Próximo paso y control
+1. Cerrar el modelo conceptual de compromisos, tipos, contrapartes, cuotas, pagos y su aplicación, cuentas, movimientos, conciliación y avisos.
+2. Verificar sobre papel el abono repartido, el descuento cruzado, el próximo mes con $0 y la conciliación de un saldo sin doble conteo.
+3. Definir fecha de corte, saldos confirmados y mapeo de los datos de la hoja.
+4. Cuando el usuario autorice programar, implementar primero el flujo de inicio con Google, creación de compromiso, abono repartido y consulta del saldo. Después completar inicio, cuentas y push.
+5. En ROADMAP.md, registrar por funcionalidad qué se terminó, qué prueba lo confirma, qué falló y qué sigue pendiente. Marcar una casilla solo al verificar la función.

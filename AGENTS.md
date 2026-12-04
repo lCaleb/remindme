@@ -1,0 +1,27 @@
+# Reglas del proyecto
+
+Antes de modificar código, buscar componentes, hooks, servicios, helpers y patrones equivalentes. Reutilizar lo existente y explicar brevemente el flujo y archivos involucrados antes de editar.
+
+Mantener cambios pequeños y dentro del alcance autorizado. No introducir refactors masivos, dependencias duplicadas ni sustituciones de reglas sin explicar su impacto.
+
+## Fuente de verdad
+
+- `ROADMAP.md`: fases, criterios de verificación, avances, fallos y próximos pasos. Marcar solo lo verificado.
+- `CONTEXTO.md`: decisiones funcionales y visuales.
+- `disenos/README.md`: referencias y estado de aprobación. Los prototipos HTML no son código de producción.
+
+## Tema y reutilización
+
+- Centralizar colores, fuentes, tipografía, espacios, radios, sombras y animaciones en `tailwind.config.js`.
+- `src/app/globals.css` carga Tailwind, su configuración y reglas globales mínimas; no duplicar allí la paleta ni estilos de pantallas.
+- Usar clases semánticas y componentes de `src/components/ui`; no copiar largas composiciones de estilos por pantalla.
+- Respetar Jardín de luz con tema Luz con raíces; mantener claridad, calma, movimiento sutil y preferencia de movimiento reducido.
+
+## Texto y datos
+
+- UTF-8 legible en UI y documentos; revisar explícitamente mojibake antes de cerrar cambios visibles.
+- El nombre de la app es **Remindme**, centralizado en `src/config/app.ts`. No usar «Finanzas personales» como nombre comercial.
+- Datos ficticios identificados; no importar saldos ni modificar la hoja original en la fase de pantallas.
+- Sin secretos en cliente o Git. Sin importaciones, migraciones, publicación o push fuera del alcance autorizado.
+
+Después de cambiar código: resumir qué cambió, por qué, archivos afectados y comprobaciones ejecutadas/recomendadas. Mantener actualizados los avances del roadmap.

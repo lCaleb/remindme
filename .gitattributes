@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+
+# Conservar byte por byte las fuentes archivadas y sus hashes.
+disenos/originales/*.html -text
+CONTEXTO-ORIGINAL.txt -text

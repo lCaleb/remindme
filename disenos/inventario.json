@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "approved": "Jardín de luz con el tema de Luz con raíces",
+  "screens": [
+    {
+      "file": "pantallas/01-inicio.html",
+      "source": "fuentes/01-inicio.html",
+      "title": "Inicio"
+    },
+    {
+      "file": "pantallas/02-elegir-compromiso.html",
+      "source": "fuentes/02-elegir-compromiso.html",
+      "title": "Elegir compromiso"
+    },
+    {
+      "file": "pantallas/03-importe-y-origen.html",
+      "source": "fuentes/03-importe-y-origen.html",
+      "title": "Importe y origen del pago"
+    },
+    {
+      "file": "pantallas/04-revisar-pago.html",
+      "source": "fuentes/04-revisar-pago.html",
+      "title": "Revisar pago y anticipos"
+    },
+    {
+      "file": "pantallas/05-saldo-insuficiente.html",
+      "source": "fuentes/05-saldo-insuficiente.html",
+      "title": "Saldo insuficiente"
+    },
+    {
+      "file": "pantallas/06-actualizar-saldo.html",
+      "source": "fuentes/06-actualizar-saldo.html",
+      "title": "Actualizar saldo antes del pago"
+    },
+    {
+      "file": "pantallas/07-pago-confirmado.html",
+      "source": "fuentes/07-pago-confirmado.html",
+      "title": "Confirmación del pago"
+    },
+    {
+      "file": "pantallas/08-cuentas-y-efectivo.html",
+      "source": "fuentes/08-cuentas-y-efectivo.html",
+      "title": "Cuentas y efectivo después del pago"
+    },
+    {
+      "file": "pantallas/09-compromisos.html",
+      "source": "fuentes/09-compromisos.html",
+      "title": "Compromisos después del abono"
+    },
+    {
+      "file": "pantallas/10-retomar-borrador.html",
+      "source": "fuentes/10-retomar-borrador.html",
+      "title": "Retomar un pago sin confirmar"
+    },
+    {
+      "file": "pantallas/11-cuota-bancaria.html",
+      "source": "fuentes/11-cuota-bancaria.html",
+      "title": "Cuota bancaria y desglose"
+    },
+    {
+      "file": "pantallas/12-pago-repartido.html",
+      "source": "fuentes/12-pago-repartido.html",
+      "title": "Un pago repartido entre compromisos"
+    },
+    {
+      "file": "pantallas/13-sin-descontar-saldo.html",
+      "source": "fuentes/13-sin-descontar-saldo.html",
+      "title": "Registrar sin descontar saldos"
+    }
+  ],
+  "note": "Pantallas exportadas del prototipo aprobado con datos de ejemplo; no son pantallas Next.js implementadas."
+}

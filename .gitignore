@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+npm-debug.log*
+.DS_Store
+test-results/
+playwright-report/
