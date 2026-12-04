@@ -18,7 +18,13 @@ El usuario aprobó la dirección visual y le gustó el prototipo del flujo de pa
 
 Revisión posterior del usuario: la presentación en su iPhone fue aprobada por él. Solicitó adaptar escritorio con cabecera y navegación lateral, aprovechando más ancho, y sustituir el desplegable nativo por uno propio de Remindme. Esa aprobación del iPhone es un reporte del usuario; las pruebas del agente en móvil usan tamaños emulados.
 
+Navegación acordada después: en móvil, barra fija al borde inferior y visible durante el scroll, con el tema sólido actual, sin vidrio. Reservar espacio final y área segura para no cubrir contenido ni controles. En escritorio sigue lateral. Se ajusta como parte de fase 1 antes de construir las pantallas de fase 2.
+
+Exploración posterior solicitada: conservar la clásica y crear una variante flotante tipo cápsula, con vidrio, inspirada en la referencia verbal a Instagram/Facebook. Se muestran una a la vez con controles de ida y vuelta en el catálogo, como componentes separados con comportamiento compartido. No se afirma que sea una réplica exacta de una referencia anterior no disponible ni se ha elegido todavía una variante final. La clásica sigue como opción inicial; el lateral de escritorio se conserva en ambas.
+
 ## Reglas posteriores al contexto original
+
+Decisión final de navegación: el usuario descartó la clásica y el comparador. Solo se usa la flotante de vidrio con tinte verde salvia y burbuja deslizante; en escritorio se mantiene lateral. Las capturas de validación no se versionan; generar imágenes solo si son necesarias para diagnóstico/revisión local, no en todas las pruebas exitosas.
 
 - Compromisos sin intereses: abonos por fecha, cuotas antiguas primero y futuras después; se admiten anticipos parciales y completos. Las cuotas cubiertas quedan en $0.
 - Banco: el pago puede incluir capital, intereses, seguros y cargos. Pueden variar y editarse. Si falta el desglose, se registra el pago y se deja conciliación pendiente; no se inventa reducción de capital.

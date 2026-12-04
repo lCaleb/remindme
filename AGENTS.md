@@ -19,6 +19,8 @@ Mantener cambios pequeños y dentro del alcance autorizado. No introducir refact
 
 ## Texto y datos
 
+- Nunca versionar capturas de validación ni forzar su inclusión con `git add -f`. Mantenerlas ignoradas en `docs/validacion/`, `test-results/` y `playwright-report/`. No generar capturas de pruebas exitosas de forma automática; guardarlas solo para diagnosticar fallos o revisar un detalle visual necesario, siempre localmente. Los iconos y recursos propios de la app no son capturas de validación.
+
 - UTF-8 legible en UI y documentos; revisar explícitamente mojibake antes de cerrar cambios visibles.
 - El nombre de la app es **Remindme**, centralizado en `src/config/app.ts`. No usar «Finanzas personales» como nombre comercial.
 - Datos ficticios identificados; no importar saldos ni modificar la hoja original en la fase de pantallas.

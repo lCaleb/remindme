@@ -42,13 +42,19 @@ Clases disponibles: `bg-canvas`, `bg-surface`, `bg-brand`, `bg-secondary`, `text
 
 La tipografía usa la misma familia sans serif del prototipo. Inter se utiliza si está disponible; de lo contrario se usa la fuente del sistema. No se descarga una fuente externa en esta base.
 
-Los componentes compartidos viven en `src/components/ui`: `Panel`, `Button`, `Field`, `MoneyInput`, `SelectField`, `SourceSelect`, `DueItem`, `Notice`, `Summary`, `AppNavigation` y `AppWorkspace`. No duplicar estilos ni formateadores por pantalla.
+Los componentes compartidos viven en `src/components/ui`: `Panel`, `Button`, `Field`, `MoneyInput`, `SelectField`, `SourceSelect`, `DueItem`, `Notice`, `Summary`, `FloatingNavigation`, `NavigationIndicator` y `AppWorkspace`. No duplicar estilos ni formateadores por pantalla.
 
 `MoneyInput` recibe `valueCents` y `onValueChange`: importes en centavos enteros; `null` indica que no hay importe válido. `suggestedCents` se restaura al salir de un campo vacío; cero escrito explícitamente se conserva. El contenedor decide si se permite confirmar cero. Los importes inválidos conservan lo escrito y no mantienen oculto un importe anterior válido. Para cambiar a otro registro o reiniciar una edición inválida, usar una `key` de registro/revisión como en el catálogo.
 
 `SourceSelect` permite efectivo/cuentas y la opción sin descuento mediante `SelectField`: desplegable propio con Radix, tema central, teclado, Escape y restauración de foco; el fondo se vuelve inerte mientras está abierto. La API es `value` + `onValueChange`, no un evento de select nativo.
 
-`Summary` tiene distribución de filas o columnas. `AppNavigation` usa enlaces reales por defecto y una selección local opcional para muestras; sus destinos financieros se implementarán en fase 2. `desktopSidebar` adapta la misma navegación al lateral desde `lg`. `AppWorkspace` organiza cabecera, navegación, contenido principal y columna secundaria; conserva la composición apilada en móvil y amplía el contenedor de escritorio usando tokens de Tailwind. Los componentes visuales no aplican abonos ni ejecutan movimientos de caja.
+`Summary` tiene distribución de filas o columnas. `FloatingNavigation` y `NavigationItems` comparten destinos, enlaces y selección local de muestra; los destinos financieros se implementarán en fase 2. `desktopSidebar` conserva el lateral desde `lg`. `AppWorkspace` organiza encabezado, navegación, contenido y columna secundaria. Los componentes visuales no ejecutan pagos.
+
+Dentro de `AppWorkspace`, la barra móvil queda fija abajo. Su altura real se mide para reservar espacio al final y ajustar el desplazamiento de campos; el área segura se centraliza en Tailwind y se habilita con `viewport-fit=cover`. El scroll sigue siendo el del documento. Desde `lg` se libera esa reserva y la navegación vuelve al lateral. Evidencia: [barra móvil](docs/validacion/barra-movil/README.md).
+
+La navegación elegida es **Flotante con vidrio**, con tinte verde salvia y burbuja deslizante. La clásica y el comparador se retiraron por decisión del usuario. En escritorio se mantiene el lateral sólido. Las referencias de comparación anteriores se conservan solo como historial documental.
+
+`NavigationIndicator` añade una única burbuja deslizante a la flotante; evita que el relleno aparezca de golpe en cada botón. La transición horizontal y la deformación breve son CSS configurado en Tailwind, sin librería adicional. Con movimiento reducido el cambio es inmediato. Ver [transición y material de vidrio](docs/validacion/transicion-vidrio/README.md).
 
 Referencias técnicas: [instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation) y [directiva @config de Tailwind](https://tailwindcss.com/docs/functions-and-directives#config).
 
@@ -57,3 +63,5 @@ Referencias técnicas: [instalación de Next.js](https://nextjs.org/docs/app/get
 Los diseños en `disenos/` son referencias locales; no están en `public/` ni se incluyen como rutas publicadas. Los prototipos usan datos de ejemplo y no equivalen a persistencia real. Sus archivos HTML exportados pueden necesitar Internet para cargar el runtime visual y los iconos.
 
 El nombre visible se centraliza en `src/config/app.ts`. Se conserva el nombre técnico de la carpeta y del paquete. No publicar, importar datos reales ni configurar servicios externos fuera de la fase acordada.
+
+Las capturas de validación nunca se versionan. Se generan solo ante fallos o para revisión visual local necesaria; no como salida automática de pruebas exitosas. Reglas en `.gitignore` y `AGENTS.md`; detalles en `docs/validacion/README.md`.

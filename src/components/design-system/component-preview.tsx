@@ -11,8 +11,8 @@ import { SourceSelect } from "@/components/ui/source-select";
 import { DueItem } from "@/components/ui/due-item";
 import { Notice } from "@/components/ui/notice";
 import { Summary } from "@/components/ui/summary";
-import { AppNavigation } from "@/components/ui/app-navigation";
 import { AppWorkspace } from "@/components/ui/app-workspace";
+import { FloatingNavigation } from "@/components/ui/floating-navigation";
 
 const sources = [
   { id: "bank", name: "Bancolombia", balanceCents: 170000000 },
@@ -34,7 +34,7 @@ export function ComponentPreview() {
         <div className="space-y-2"><h1 className="font-title text-title lg:text-desktop-title">Nuestro lenguaje visual.</h1>
         <p className="text-subtle lg:text-caption">Muestra de componentes · datos ficticios · no registra pagos reales.</p></div>
       </>}
-      navigation={<AppNavigation current={current} onSelect={setCurrent} desktopSidebar />}
+      navigation={<FloatingNavigation current={current} onSelect={setCurrent} desktopSidebar />}
       status={<p>Sección seleccionada en la muestra: {current === "home" ? "Inicio" : current === "money" ? "Mi dinero" : "Compromisos"}.</p>}
       primary={<>
           <Panel aria-labelledby="identity-title">

@@ -10,3 +10,7 @@ npm-debug.log*
 .DS_Store
 test-results/
 playwright-report/
+docs/validacion/**/*.png
+docs/validacion/**/*.jpg
+docs/validacion/**/*.jpeg
+docs/validacion/**/*.webp

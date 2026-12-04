@@ -2,6 +2,10 @@
 @config "../../tailwind.config.js";
 
 @layer base {
+  html {
+    @apply scroll-pb-mobile-clearance lg:scroll-pb-8;
+  }
+
   body {
     @apply m-0 bg-canvas font-body text-body text-content antialiased;
   }
