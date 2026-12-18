@@ -15,7 +15,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test(`${colorScheme} ${width}: composición, contraste y semántica`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/sistema-visual");
+      await page.goto("/componentes");
       await expect(page.getByRole("heading", { name: "Nuestro lenguaje visual." })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const navigation = page.getByRole("navigation", { name: "Navegación principal" });
@@ -47,7 +47,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       const height = width === 390 ? 844 : 390;
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.goto("/sistema-visual");
+      await page.goto("/componentes");
       await page.evaluate(() => document.documentElement.style.setProperty("--app-safe-bottom", "34px"));
       const amount = page.getByLabel("¿Cuánto pagaste?");
       await amount.fill("750000");
@@ -82,7 +82,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 
 test("la navegación elegida conserva el lateral de escritorio", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/sistema-visual");
+  await page.goto("/componentes");
   const nav = page.getByRole("navigation", { name: "Navegación principal" });
   await expect(nav).toHaveCount(1);
   await expect(nav).toHaveCSS("backdrop-filter", "none");
@@ -95,7 +95,7 @@ test("la navegación elegida conserva el lateral de escritorio", async ({ page }
 test("el indicador flotante se desplaza horizontalmente sin saltar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "no-preference" });
-  await page.goto("/sistema-visual");
+  await page.goto("/componentes");
   const indicator = page.getByTestId("navigation-indicator");
   const start = (await indicator.boundingBox())!.x;
   const target = page.getByRole("button", { name: "Mi dinero", exact: true });
@@ -120,7 +120,7 @@ test("el indicador flotante se desplaza horizontalmente sin saltar", async ({ pa
 test("el indicador respeta movimiento reducido y se alinea al girar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/sistema-visual");
+  await page.goto("/componentes");
   const indicator = page.getByTestId("navigation-indicator");
   await expect(indicator).toHaveCSS("transition-duration", "0s");
   await expect(indicator.locator("span")).toHaveCSS("animation-name", "none");
@@ -136,7 +136,7 @@ for (const width of [390, 844]) {
     const height = width === 390 ? 844 : 390;
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/sistema-visual");
+    await page.goto("/componentes");
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
     await page.evaluate(() => document.documentElement.style.setProperty("--app-safe-bottom", "34px"));
     await expect(nav.locator("..")).toHaveCSS("padding-bottom", "46px");
@@ -160,7 +160,7 @@ for (const width of [390, 844]) {
 }
 
 test("importe editable, restauración al salir, cero explícito y error", async ({ page }) => {
-  await page.goto("/sistema-visual");
+  await page.goto("/componentes");
   const amount = page.getByLabel("¿Cuánto pagaste?");
   await amount.fill("");
   await page.keyboard.press("Tab");
@@ -182,7 +182,7 @@ test("importe editable, restauración al salir, cero explícito y error", async 
 });
 
 test("origen, aviso de saldo y confirmación operables con teclado", async ({ page }) => {
-  await page.goto("/sistema-visual");
+  await page.goto("/componentes");
   const source = page.getByLabel("¿De dónde salió?");
   await source.click();
   await page.getByRole("option", { name: /Efectivo/ }).click();
@@ -212,7 +212,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test(`${colorScheme} ${width}: selector propio, teclado y cierre`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/sistema-visual");
+      await page.goto("/componentes");
       const source = page.getByRole("combobox", { name: "¿De dónde salió?" });
       await source.click();
       const menu = page.getByRole("listbox");

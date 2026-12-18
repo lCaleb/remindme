@@ -46,7 +46,7 @@ export function ComponentPreview() {
             <p className="text-caption text-subtle">Bancolombia + efectivo · ejemplo</p>
             <div className="mt-4"><Summary layout="columns" label="Resumen del panel" items={[{ label: "Próximos dos aportes", value: formatMoney(70000000) }, { label: "Después de esos aportes", value: formatMoney(120000000) }]} /></div>
           </Panel>
-          <div><h2 className="font-subtitle text-subtitle font-medium">Cuotas</h2><DueItem name="Cadena grande" dateLabel="5 de diciembre" description="Sin intereses" amountCents={50000000} onPay={() => { setAmount(50000000); setConfirmed(false); setFieldVersion((value) => value + 1); }} /></div>
+          <div><h2 className="font-subtitle text-subtitle font-medium">Cuotas</h2><DueItem name="Cadena grande" dateLabel="5 de diciembre" date="2026-12-05" description="Sin intereses" amountCents={50000000} onPay={() => { setAmount(50000000); setConfirmed(false); setFieldVersion((value) => value + 1); }} /></div>
       </>}
       secondaryLabelledBy="payment-title"
       secondary={<>

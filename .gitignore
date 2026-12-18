@@ -14,3 +14,9 @@ docs/validacion/**/*.png
 docs/validacion/**/*.jpg
 docs/validacion/**/*.jpeg
 docs/validacion/**/*.webp
+
+# Contexto privado y exportaciones financieras locales
+/CONTEXTO-ORIGINAL.txt
+/CONTEXTO-PRIVADO.txt
+/*.xlsx
+/*.csv

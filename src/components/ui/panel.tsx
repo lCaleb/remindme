@@ -1,9 +1,19 @@
 import type { HTMLAttributes } from "react";
 
-export function Panel({ className = "", ...props }: HTMLAttributes<HTMLElement>) {
+const variants = {
+  hero: "overflow-hidden bg-panel-glow p-screen motion-safe:animate-panel-enter",
+  content: "bg-panel-soft p-screen",
+  list: "bg-surface p-screen",
+};
+
+export function Panel({
+  className = "",
+  variant = "hero",
+  ...props
+}: HTMLAttributes<HTMLElement> & { variant?: keyof typeof variants }) {
   return (
     <section
-      className={`relative overflow-hidden rounded-panel bg-panel-glow p-screen motion-safe:animate-panel-enter ${className}`}
+      className={`relative min-w-0 rounded-panel ${variants[variant]} ${className}`}
       {...props}
     />
   );

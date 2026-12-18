@@ -1,5 +1,5 @@
-import { ComponentPreview } from "@/components/design-system/component-preview";
+import { redirect } from "next/navigation";
 
 export default function DesignSystemPage() {
-  return <ComponentPreview />;
+  redirect("/");
 }

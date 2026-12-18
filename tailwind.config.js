@@ -4,6 +4,7 @@ import plugin from "tailwindcss/plugin";
 const light = {
   canvas: "#f8f8f3",
   surface: "#fffffb",
+  inset: "#edf1e8",
   content: "#2d4239",
   subtle: "#5c6f64",
   line: "#dfe7dc",
@@ -26,6 +27,7 @@ const light = {
 const dark = {
   canvas: "#202824",
   surface: "#28322c",
+  inset: "#18221c",
   content: "#e8eee6",
   subtle: "#acc0b1",
   line: "#415346",
@@ -54,9 +56,13 @@ const sans = ["Inter", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "san
 const config = {
   theme: {
     extend: {
-      colors: Object.fromEntries(Object.keys(light).map((key) => [key, `var(--app-${key})`])),
+      colors: {
+        ...Object.fromEntries(Object.keys(light).map((key) => [key, `var(--app-${key})`])),
+        google: { surface: "#ffffff", content: "#1f1f1f", line: "#747775", hover: "#f2f2f2" },
+      },
       fontFamily: { title: sans, subtitle: sans, body: sans, amount: sans },
       fontSize: {
+        welcome: ["clamp(2.75rem, 5.5vw, 5.25rem)", { lineHeight: "1.04", letterSpacing: "-0.055em", fontWeight: "500" }],
         title: ["2.0625rem", { lineHeight: "1.15", letterSpacing: "-0.033em", fontWeight: "500" }],
         "desktop-title": ["1.5rem", { lineHeight: "1.3", letterSpacing: "-0.025em", fontWeight: "500" }],
         subtitle: ["0.9375rem", { lineHeight: "1.5", fontWeight: "400" }],
@@ -64,8 +70,10 @@ const config = {
         caption: ["0.75rem", { lineHeight: "1.5" }],
         amount: ["2.5625rem", { lineHeight: "1.3", letterSpacing: "-0.046em", fontWeight: "400" }],
         "money-input": ["clamp(1.25rem, 5vw, 1.875rem)", { lineHeight: "1.5", letterSpacing: "-0.02em" }],
+        "date-day": ["1.375rem", { lineHeight: "1.2", fontWeight: "400" }],
       },
       spacing: {
+        "date-badge": "3rem", "date-connector": "2rem",
         screen: "1.375rem", section: "1.5rem", control: "2.75rem",
         "nav-item": "4rem",
         "mobile-clearance": "calc(var(--app-mobile-nav-height, calc(6rem + var(--app-safe-bottom))) + 2rem)",
@@ -73,14 +81,15 @@ const config = {
         "nav-left": "max(0.75rem, env(safe-area-inset-left, 0px))",
         "nav-right": "max(0.75rem, env(safe-area-inset-right, 0px))",
       },
-      maxWidth: { app: "26rem", workspace: "68rem", desktop: "100rem", payment: "32rem" },
-      width: { sidebar: "11rem", "select-trigger": "var(--radix-select-trigger-width)", "nav-indicator": "calc((100% - 1rem) / 3)" },
+      maxWidth: { app: "26rem", workspace: "68rem", desktop: "100rem", payment: "32rem", welcome: "72rem" },
+      width: { "account-menu": "min(18rem, calc(100vw - 2.75rem))", modal: "calc(100% - 2rem)", sidebar: "11rem", "select-trigger": "var(--radix-select-trigger-width)", "nav-indicator": "calc((100% - 1rem) / 3)" },
+      minHeight: { "date-badge": "4.25rem" },
       translate: { "nav-current": "calc(var(--app-nav-index, 0) * (100% + 0.25rem))" },
       transitionProperty: { nav: "translate" },
       transitionDuration: { nav: "480ms" },
       transitionTimingFunction: { liquid: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      maxHeight: { "select-menu": "min(20rem, var(--radix-select-content-available-height))" },
-      gridTemplateColumns: { workspace: "minmax(9rem, 11rem) minmax(0, 1.1fr) minmax(0, 0.9fr)" },
+      maxHeight: { modal: "calc(100dvh - 2rem)", "select-menu": "min(20rem, var(--radix-select-content-available-height))" },
+      gridTemplateColumns: { workspace: "minmax(9rem, 11rem) minmax(0, 1.1fr) minmax(0, 0.9fr)", "workspace-main": "minmax(9rem, 11rem) minmax(0, 1fr)" },
       borderRadius: {
         panel: "0.5rem 2.4375rem 0.5rem 2.4375rem",
         action: "0.4375rem 1.375rem 0.4375rem 1.375rem",
@@ -95,10 +104,13 @@ const config = {
       backdropBlur: { navigation: "28px" },
       backdropSaturate: { navigation: "1.35" },
       backgroundImage: {
+        "welcome-light": "radial-gradient(ellipse at 15% 70%, color-mix(in srgb, var(--app-brand) 7%, transparent), transparent 50%), radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--app-glow) 9%, transparent), transparent 45%)",
+        "panel-soft": "radial-gradient(ellipse at 83% 15%, color-mix(in srgb, var(--app-glow) 12%, transparent), transparent 55%), linear-gradient(var(--app-surface), var(--app-surface))",
         "glass-sheen": "linear-gradient(125deg, var(--app-glass-highlight), transparent 22%, transparent 72%, var(--app-glass-reflection))",
         "panel-glow": "radial-gradient(ellipse at 83% 15%, color-mix(in srgb, var(--app-glow) 45%, transparent), transparent 55%), radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--app-brand) 13%, transparent), transparent 65%), linear-gradient(var(--app-surface), var(--app-surface))",
       },
       keyframes: {
+        "select-enter": { from: { opacity: "0" }, to: { opacity: "1" } },
         "panel-enter": { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "translateY(0)" } },
         "confirm-enter": { from: { transform: "scale(0.96)" }, to: { transform: "scale(1)" } },
         "liquid-shift": {
@@ -106,7 +118,7 @@ const config = {
           "38%": { transform: "scale(1.08, 0.94)" },
         },
       },
-      animation: { "panel-enter": "panel-enter 480ms ease-out both", "confirm-enter": "confirm-enter 360ms ease-out both", "liquid-shift": "liquid-shift 480ms cubic-bezier(0.22, 1, 0.36, 1) both" },
+      animation: { "panel-enter": "panel-enter 480ms ease-out both", "confirm-enter": "confirm-enter 360ms ease-out both", "select-enter": "select-enter 140ms ease-out both", "liquid-shift": "liquid-shift 480ms cubic-bezier(0.22, 1, 0.36, 1) both" },
     },
   },
   plugins: [
